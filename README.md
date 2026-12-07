@@ -82,9 +82,10 @@ npm run build
    - メールリンクを本番で使うなら、カスタム SMTP を設定する（Resend の SMTP が使えます）。Supabase 標準のメール送信は送信数の制限が厳しいためです。
 3. Resend で送信元ドメインを認証する。
 4. Cloudflare Turnstile でサイトキーを発行する。
-5. Vercel にデプロイし、`.env.example` の環境変数を設定する。
+5. Vercel にデプロイし、`.env.example` の環境変数を設定する。`CRON_SECRET` を設定すると、`vercel.json` の定期実行（1日1回の `/api/keep-alive`）が有効になる。
 
 ## 運用メモ
 
 - 商品写真は、自分で撮影したものだけを載せてください。公式サイトの画像は転載しないでください。
 - 管理画面で保存すると、カタログのキャッシュ（`catalog` タグ）が破棄されます。SQL で直接更新した場合は、最長1時間ほど古い表示が残ります。
+- Supabase の無料プランは、しばらくアクセスがないとプロジェクトが一時停止します。止まるとサイトは「データを読み込めませんでした」と表示するので、Supabase のダッシュボードで **Restore project** を押してください。予防として、Vercel の定期実行が1日1回 `/api/keep-alive` を呼んでデータベースに問い合わせます（Vercel の **Settings → Cron Jobs** で実行結果を確認できます）。
