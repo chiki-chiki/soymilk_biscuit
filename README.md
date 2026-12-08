@@ -83,7 +83,9 @@ PR を作ると、GitHub Actions（`.github/workflows/ci.yml`）で上のチェ�
 - パソコン（Desktop Chrome）とスマホ（Pixel 7）の2つの画面サイズで実行します。
 - 初めて手元で動かすときは `npx playwright install chromium` でブラウザを入れてください。
 - 2回目以降、ビルドを省くには `E2E_SKIP_BUILD=1 npm run test:e2e`。
-- ログインが必要な画面（食べた記録・管理画面）と、データベースが止まったときのエラー画面は、偽の Supabase ではテストしていません。
+- ログインした状態は、偽の Supabase にテスト用ユーザーを作り、`@supabase/ssr` でログイン用の cookie を組み立ててブラウザに渡して再現します（`e2e/fixtures.ts` の `user` / `admin`）。Google やメールリンクのログイン操作そのものは通しません。
+- 偽の Supabase は、`supabase/migrations` の RLS と同じ規則で読み書きできる行を絞ります。RLS を変えたら `e2e/mock-supabase.mts` もそろえてください。
+- データベースが止まったときのエラー画面は、カタログがキャッシュされると停止の状態を作りにくいため、テストしていません。
 
 ## 本番環境の構築
 

@@ -112,5 +112,5 @@ async function MyLog({ flavorId, slug }: { flavorId: string; slug: string }) {
     );
   }
   const log = logs.get(flavorId);
-  return <LogForm key={log?.updated_at ?? "new"} flavorId={flavorId} slug={slug} eaten={log?.eaten ?? false} memo={log?.memo ?? ""} />;
+  return <LogForm flavorId={flavorId} slug={slug} eaten={log?.eaten ?? false} memo={log?.memo ?? ""} />;
 }

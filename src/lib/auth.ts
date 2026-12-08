@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "./supabase/server";
 import type { UserFlavorLog } from "./types";
 
@@ -12,6 +13,8 @@ export type CurrentUser = {
 
 /** ログイン中のユーザー。未ログインなら null（1リクエスト内ではキャッシュされる） */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  // Supabase のライブラリはトークンの期限確認で現在時刻を使うので、先読みの描画には含めず、必ずアクセス時に行う
+  await connection();
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
