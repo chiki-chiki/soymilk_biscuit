@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DataNotice } from "@/components/data-notice";
 import { ReleasePeriod, ReleaseTable } from "@/components/release-table";
 import { Swatch } from "@/components/swatch";
 import { getMyLogs } from "@/lib/auth";
@@ -58,6 +59,7 @@ async function FlavorDetail({ params }: { params: PageProps<"/flavors/[slug]">["
             単品の販売記録
           </h2>
           <ReleaseTable releases={releases} name={flavor.name} />
+          <DataNotice compact />
         </section>
       )}
 

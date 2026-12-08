@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { DataNotice } from "@/components/data-notice";
 import { BiscuitArt, MiniBiscuit, Swatch } from "@/components/swatch";
 import { getMyLogs } from "@/lib/auth";
 import { getCatalog, summarizeCatalog, type CatalogItem } from "@/lib/catalog";
@@ -12,6 +13,7 @@ export default function Home(props: PageProps<"/">) {
   return (
     <div className="space-y-10">
       <Hero />
+      <DataNotice />
       <Suspense fallback={<p className="text-sm text-ink-soft">読み込んでいます…</p>}>
         <Results searchParams={props.searchParams} />
       </Suspense>

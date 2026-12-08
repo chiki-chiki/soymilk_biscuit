@@ -61,20 +61,22 @@ export function ReleaseLabel({ r, name, piecesLabel = "内容量" }: { r: Releas
           </div>
         ))}
       </dl>
-      {(r.notes || r.source_urls.length > 0) && (
-        <div className="space-y-1 px-2 py-2 text-xs text-ink-soft">
-          {r.notes && <p>{r.notes}</p>}
-          {r.source_urls.length > 0 && (
-            <p className="flex flex-wrap gap-x-3">
-              {r.source_urls.map((u, i) => (
-                <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow" className="link font-normal">
-                  出典{r.source_urls.length > 1 ? i + 1 : ""}
-                </a>
-              ))}
-            </p>
-          )}
-        </div>
-      )}
+      <div className="space-y-1 px-2 py-2 text-xs text-ink-soft">
+        {r.notes && <p>{r.notes}</p>}
+        {r.source_urls.length === 0 ? (
+          <p>
+            <span className="tag border border-red text-red">出典なし</span>
+          </p>
+        ) : (
+          <p className="flex flex-wrap gap-x-3">
+            {r.source_urls.map((u, i) => (
+              <a key={u} href={u} target="_blank" rel="noopener noreferrer nofollow" className="link font-normal">
+                出典{r.source_urls.length > 1 ? i + 1 : ""}
+              </a>
+            ))}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

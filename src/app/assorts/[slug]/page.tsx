@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DataNotice } from "@/components/data-notice";
 import { ReleaseLabel, ReleasePeriod } from "@/components/release-table";
 import { Swatch } from "@/components/swatch";
 import { getMyLogs } from "@/lib/auth";
@@ -53,6 +54,7 @@ async function AssortDetail({ params }: { params: PageProps<"/assorts/[slug]">["
             <ReleaseListWithLogs assortName={assort.name} releases={releases} />
           </Suspense>
         )}
+        <DataNotice compact />
       </section>
 
       {assort.notes && <p className="max-w-[40em] text-sm text-ink-soft">{assort.notes}</p>}
