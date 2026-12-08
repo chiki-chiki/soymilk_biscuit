@@ -71,7 +71,19 @@ npm test             # ユニットテスト（vitest）
 npm run typecheck
 npm run lint
 npm run build
+npm run test:e2e     # E2E テスト（Playwright）
 ```
+
+PR を作ると、GitHub Actions（`.github/workflows/ci.yml`）で上のチェックがすべて自動で実行されます。
+
+### E2E テスト
+
+- `npm run test:e2e` で、偽の Supabase（`e2e/mock-supabase.mts`）と、それにつないだ本番ビルドのアプリを起動してテストします。本物の Supabase には接続しません。
+- 偽の Supabase は `data/seed/*.csv` を読み込みます。初期データの件数が変わったら、`e2e/` の件数のテストも直してください。
+- パソコン（Desktop Chrome）とスマホ（Pixel 7）の2つの画面サイズで実行します。
+- 初めて手元で動かすときは `npx playwright install chromium` でブラウザを入れてください。
+- 2回目以降、ビルドを省くには `E2E_SKIP_BUILD=1 npm run test:e2e`。
+- ログインが必要な画面（食べた記録・管理画面）と、データベースが止まったときのエラー画面は、偽の Supabase ではテストしていません。
 
 ## 本番環境の構築
 

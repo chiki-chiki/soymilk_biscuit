@@ -8,7 +8,9 @@ export async function verifyTurnstile(token: string | null, ip: string | null): 
 
   const body = new URLSearchParams({ secret, response: token });
   if (ip) body.set("remoteip", ip);
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+  // E2E テストでは偽の検証先に差し替える（未設定なら本物の Cloudflare）
+  const verifyUrl = process.env.TURNSTILE_VERIFY_URL ?? "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+  const res = await fetch(verifyUrl, { method: "POST", body });
   if (!res.ok) return false;
   const data = (await res.json()) as { success: boolean };
   return data.success;
