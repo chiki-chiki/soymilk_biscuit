@@ -33,6 +33,20 @@ test.describe("詳細ページ", () => {
     await expect(contents2021.getByText("中身の記録はまだありません。")).toBeVisible();
   });
 
+  test("出典のない販売期にだけ「出典なし」が付く", async ({ page }) => {
+    // アソートパックは 2021年12月頃 の販売期だけ出典がない（data/seed/assort_releases.csv）
+    await page.goto("/assorts/assort-pack");
+    const releases = page.getByRole("region", { name: "販売記録と中身" });
+    await expect(releases.getByText("出典なし", { exact: true })).toHaveCount(1);
+    const unsourced = releases.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /2021年12月頃\s*の中身/ }) });
+    await expect(unsourced.getByText("出典なし", { exact: true })).toBeVisible();
+    await expect(releases.getByText(/「頃」は推定/)).toBeVisible();
+
+    // いちごの販売期はすべて出典がある
+    await page.goto("/flavors/strawberry");
+    await expect(page.getByRole("region", { name: "単品の販売記録" }).getByText("出典なし", { exact: true })).toHaveCount(0);
+  });
+
   test("情報フォームへのリンクで、商品名と種別が入った状態で開く", async ({ page }) => {
     await page.goto("/flavors/strawberry");
     await page.getByRole("link", { name: "情報フォーム" }).click();

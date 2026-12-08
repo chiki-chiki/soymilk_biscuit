@@ -38,6 +38,16 @@ test.describe("トップページ", () => {
     await expect(page.getByRole("heading", { name: "33件" })).toBeVisible();
   });
 
+  test("掲載情報が調査中であることの但し書きが出て、情報フォームへ移れる", async ({ page }) => {
+    await page.goto("/");
+    const notice = page.getByRole("complementary", { name: "掲載情報について" });
+    await expect(notice).toContainText("調べている途中");
+    await expect(notice).toContainText("「頃」は推定");
+    await notice.getByRole("link", { name: "情報フォーム" }).click();
+    await expect(page).toHaveURL(/\/feedback\?kind=correction$/);
+    await expect(page.getByRole("radio", { name: "掲載情報の誤り" })).toBeChecked();
+  });
+
   test("ログインしていないときは「食べた」の絞り込みとスタンプカードが出ない", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("group", { name: "記録" })).toHaveCount(0);
