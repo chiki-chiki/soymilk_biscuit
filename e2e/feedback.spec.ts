@@ -65,7 +65,8 @@ test.describe("情報フォーム", () => {
     for (let i = 0; i < 5; i++) {
       await fetch(`${MOCK_URL}/rest/v1/feedbacks`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        // フィードバックの追加は service role（アプリの SUPABASE_SECRET_KEY）だけに許されている
+        headers: { "content-type": "application/json", authorization: "Bearer e2e-secret-key" },
         body: JSON.stringify({ kind: "site", body: `e2e: 事前の送信 ${i} ${randomUUID()}`, ip_hash: hashIp(ip) }),
       });
     }
