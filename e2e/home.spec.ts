@@ -12,30 +12,43 @@ test.describe("トップページ", () => {
     await expect(page.getByRole("link", { name: /^アソートパック/ })).toBeVisible();
   });
 
-  test("カタカナで検索しても、ひらがなのよみで見つかる", async ({ page }) => {
+  test("入力するだけで絞り込まれ、カタカナでもひらがなのよみで見つかる", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("searchbox", { name: "キーワード" }).fill("マッチャ");
-    await page.getByRole("button", { name: "さがす" }).click();
+    // ボタンを押さなくても結果と URL が変わる
+    await expect(page.getByRole("heading", { name: /^2件/ })).toBeVisible();
     await expect(page).toHaveURL(/q=%E3%83%9E%E3%83%83%E3%83%81%E3%83%A3/);
-    await expect(page.getByRole("heading", { name: "2件" })).toBeVisible();
     await expect(page.getByRole("link", { name: /^抹茶ミルク/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /^宇治抹茶クリーム/ })).toBeVisible();
   });
 
-  test("種類で絞り込める", async ({ page }) => {
+  test("チップを押した瞬間に種類で絞り込まれ、条件をクリアで戻せる", async ({ page }) => {
     await page.goto("/");
+    await expect(page.getByRole("button", { name: "条件をクリア" })).toHaveCount(0);
     await page.getByRole("group", { name: "種類" }).getByText("アソート", { exact: true }).click();
-    await page.getByRole("button", { name: "さがす" }).click();
+    await expect(page.getByRole("heading", { name: /^6件/ })).toContainText("全33件中");
     await expect(page).toHaveURL(/kind=assort/);
-    await expect(page.getByRole("heading", { name: "6件" })).toBeVisible();
     await expect(page.getByRole("link", { name: /^いちご/ })).toHaveCount(0);
+
+    await page.getByRole("button", { name: "条件をクリア" }).click();
+    await expect(page.getByRole("heading", { name: "33件" })).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("絞り込んだ URL を開くと、同じ条件で表示される", async ({ page }) => {
+    await page.goto("/?kind=assort&q=%E3%81%8A%E6%AD%A3%E6%9C%88");
+    await expect(page.getByRole("searchbox", { name: "キーワード" })).toHaveValue("お正月");
+    await expect(page.getByRole("group", { name: "種類" }).getByRole("radio", { name: "アソート" })).toBeChecked();
+    await expect(page.getByRole("heading", { name: /^1件/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /お正月パック/ })).toBeVisible();
   });
 
   test("見つからないときは案内が出て、条件を外せる", async ({ page }) => {
     await page.goto("/?q=存在しない味");
     await expect(page.getByText("条件に合うものがありません")).toBeVisible();
-    await page.getByRole("link", { name: "絞り込みを外して" }).click();
+    await page.getByRole("button", { name: "絞り込みを外す" }).click();
     await expect(page.getByRole("heading", { name: "33件" })).toBeVisible();
+    await expect(page.getByRole("searchbox", { name: "キーワード" })).toHaveValue("");
   });
 
   test("掲載情報が調査中であることの但し書きが出て、情報フォームへ移れる", async ({ page }) => {

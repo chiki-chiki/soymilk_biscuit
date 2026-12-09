@@ -49,8 +49,7 @@ test.describe("ログインした状態", () => {
 
     // 「食べた」で絞り込むと、その味だけになる
     await page.getByRole("group", { name: "記録" }).getByText("食べた", { exact: true }).click();
-    await page.getByRole("button", { name: "さがす" }).click();
-    await expect(page.getByRole("heading", { name: "1件" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^1件/ })).toBeVisible();
 
     // マイページ
     await page.getByRole("link", { name: "マイページ" }).click();
