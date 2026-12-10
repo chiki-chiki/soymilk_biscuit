@@ -100,27 +100,33 @@
   --font-script: var(--font-pacifico), cursive;
 }
 
-html {
-  background: var(--bag);
-}
+/*
+ * 全体の既定値は base の層に置く。層の外に書くと Tailwind の個別指定
+ * （leading-*・focus-visible:outline-none など）より常に優先されてしまう。
+ */
+@layer base {
+  html {
+    background: var(--bag);
+  }
 
-body {
-  background: var(--bag);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  line-height: 1.7;
-}
+  body {
+    background: var(--bag);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+  }
 
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-  line-height: 1.3;
-}
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.3;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
 }
 
 /* 袋のふち: 青白の市松模様（12px 角） */
@@ -181,7 +187,7 @@ h3 {
   }
   /* 絞り込みのチップ（ラジオボタン） */
   .chip {
-    @apply inline-flex cursor-pointer items-center rounded-full border-2 border-line bg-paper px-3 py-1 text-sm font-bold text-ink-soft has-checked:border-blue has-checked:bg-blue has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-blue;
+    @apply inline-flex cursor-pointer items-center rounded-full border-2 border-line bg-paper px-3 py-1 text-sm font-bold text-ink-soft transition-[background-color,border-color,color,transform] duration-150 select-none hover:border-blue active:scale-95 has-checked:border-blue has-checked:bg-blue has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-blue;
   }
   /* 袋の裏の「一括表示」風の枠 */
   .label-box {
